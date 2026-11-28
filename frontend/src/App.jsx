@@ -1,8 +1,8 @@
 import './App.css';
-import AcademicOffer from './modules/academic-offer/AcademicOffer';
+import Groups from './modules/groups/Groups';
 
 function App() {
-  return <AcademicOffer />;
+  return <Groups />;
 }
 
 export default App;

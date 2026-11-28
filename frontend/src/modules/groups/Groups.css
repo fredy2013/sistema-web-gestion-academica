@@ -1,0 +1,565 @@
+/* =========================================
+   UI-07. GRUPOS ACADÉMICOS
+   ESTILOS GENERALES
+========================================= */
+
+.groups-page {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 30px;
+  color: #1e293b;
+  font-family: Arial, Helvetica, sans-serif;
+  box-sizing: border-box;
+}
+
+.groups-page *,
+.groups-page *::before,
+.groups-page *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   ENCABEZADO
+========================================= */
+
+.groups-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.groups-header h1 {
+  margin: 10px 0;
+  color: #172554;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.groups-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.groups-breadcrumb {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+}
+
+/* =========================================
+   AVISO DE DEMOSTRACIÓN
+========================================= */
+
+.groups-demo-notice {
+  margin-bottom: 24px;
+  padding: 15px 18px;
+  border: 1px solid #bfdbfe;
+  border-left: 4px solid #3b82f6;
+  border-radius: 7px;
+  background-color: #eff6ff;
+  color: #1e40af;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   MENSAJE DE CONFIRMACIÓN
+========================================= */
+
+.groups-success-message {
+  margin-bottom: 20px;
+  padding: 13px 16px;
+  border: 1px solid #bbf7d0;
+  border-radius: 7px;
+  background-color: #f0fdf4;
+  color: #166534;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* =========================================
+   INDICADORES GENERALES
+========================================= */
+
+.groups-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.groups-stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 112px;
+  padding: 21px;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 7px rgba(15, 23, 42, 0.04);
+}
+
+.groups-stat-card span {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.groups-stat-card strong {
+  color: #1e40af;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+/* =========================================
+   SECCIÓN PRINCIPAL
+========================================= */
+
+.groups-section {
+  padding: 25px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.groups-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.groups-section-header h2 {
+  margin: 0 0 8px;
+  color: #172554;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.groups-section-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   BOTONES PRINCIPALES Y SECUNDARIOS
+========================================= */
+
+.groups-primary-button,
+.groups-secondary-button {
+  min-height: 40px;
+  padding: 10px 17px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.groups-primary-button {
+  border: 1px solid #1d4ed8;
+  background-color: #1d4ed8;
+  color: #ffffff;
+}
+
+.groups-primary-button:hover {
+  border-color: #1e40af;
+  background-color: #1e40af;
+}
+
+.groups-secondary-button {
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #334155;
+}
+
+.groups-secondary-button:hover {
+  border-color: #94a3b8;
+  background-color: #f8fafc;
+}
+
+/* =========================================
+   FORMULARIO DE GRUPOS
+========================================= */
+
+.groups-form {
+  margin-bottom: 25px;
+  padding: 23px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #f8fafc;
+}
+
+.groups-form h3 {
+  margin: 0 0 22px;
+  color: #1e293b;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.groups-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.groups-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.groups-field input,
+.groups-field select {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  outline: none;
+  background-color: #ffffff;
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.groups-field input:focus,
+.groups-field select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.groups-field small {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* =========================================
+   ACCIONES DEL FORMULARIO
+========================================= */
+
+.groups-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+/* =========================================
+   BUSCADOR
+========================================= */
+
+.groups-search-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 17px;
+}
+
+.groups-search-row input {
+  width: 100%;
+  max-width: 430px;
+  min-height: 41px;
+  padding: 10px 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  outline: none;
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.groups-search-row input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.groups-search-row span {
+  color: #64748b;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* =========================================
+   TABLA DE GRUPOS
+========================================= */
+
+.groups-table-container {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+}
+
+.groups-table {
+  width: 100%;
+  min-width: 1050px;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  text-align: left;
+}
+
+.groups-table thead {
+  background-color: #f1f5f9;
+}
+
+.groups-table th {
+  padding: 14px 13px;
+  border-bottom: 1px solid #cbd5e1;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.groups-table td {
+  padding: 14px 13px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #475569;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.groups-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.groups-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.groups-table td strong {
+  display: block;
+  color: #1e293b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.groups-secondary-text {
+  display: block;
+  margin-top: 5px;
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.groups-empty {
+  padding: 28px 15px !important;
+  color: #64748b !important;
+  text-align: center;
+}
+
+/* =========================================
+   ESTADOS DE LOS GRUPOS
+========================================= */
+
+.groups-status {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.groups-status.activo {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.groups-status.borrador {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.groups-status.cerrado {
+  background-color: #e2e8f0;
+  color: #475569;
+}
+
+.groups-status.inactivo {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+/* =========================================
+   ACCIONES DE CADA FILA
+========================================= */
+
+.groups-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.groups-row-actions button,
+.groups-row-actions select {
+  min-height: 31px;
+  padding: 5px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  background-color: #ffffff;
+  color: #334155;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.groups-row-actions button:hover,
+.groups-row-actions select:hover {
+  border-color: #3b82f6;
+  color: #1d4ed8;
+}
+
+/* =========================================
+   PAGINACIÓN
+========================================= */
+
+.groups-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.groups-pagination span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.groups-pagination > div {
+  display: flex;
+  gap: 8px;
+}
+
+.groups-pagination button {
+  min-width: 83px;
+  min-height: 34px;
+  padding: 7px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  background-color: #ffffff;
+  color: #334155;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.groups-pagination button:hover:not(:disabled) {
+  border-color: #3b82f6;
+  background-color: #eff6ff;
+  color: #1d4ed8;
+}
+
+.groups-pagination button:disabled {
+  background-color: #f1f5f9;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   DISEÑO RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+  .groups-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .groups-page {
+    padding: 18px;
+  }
+
+  .groups-section {
+    padding: 18px;
+  }
+
+  .groups-section-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .groups-section-header .groups-primary-button {
+    width: 100%;
+  }
+
+  .groups-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .groups-search-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .groups-search-row input {
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .groups-page {
+    padding: 13px;
+  }
+
+  .groups-header h1 {
+    font-size: 24px;
+  }
+
+  .groups-stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .groups-stat-card {
+    min-height: 90px;
+    padding: 16px;
+  }
+
+  .groups-form {
+    padding: 16px;
+  }
+
+  .groups-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .groups-form-actions button {
+    width: 100%;
+  }
+
+  .groups-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .groups-pagination > div {
+    width: 100%;
+  }
+
+  .groups-pagination button {
+    flex: 1;
+  }
+}
