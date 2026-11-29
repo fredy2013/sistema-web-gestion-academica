@@ -1,8 +1,9 @@
+
 import './App.css';
-import Evaluations from './modules/evaluations/Evaluations';
+import MyAcademicInfo from './modules/my-academic-info/MyAcademicInfo';
 
 function App() {
-  return <Evaluations />;
+  return <MyAcademicInfo />;
 }
 
 export default App;
