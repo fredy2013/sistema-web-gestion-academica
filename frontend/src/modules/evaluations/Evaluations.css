@@ -1,0 +1,370 @@
+/* =========================================
+   UI-10. EVALUACIONES Y NOTAS
+   ESTILOS GENERALES
+========================================= */
+
+.evaluations-page {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 30px;
+  color: #1e293b;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.evaluations-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 28px;
+}
+
+.evaluations-breadcrumb {
+  display: block;
+  margin-bottom: 12px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.evaluations-header h1 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.evaluations-header p {
+  margin: 10px 0 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* AVISO DE DEMOSTRACIÓN */
+
+.evaluations-demo-notice {
+  margin-bottom: 25px;
+  padding: 15px 18px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  color: #1e40af;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* TARJETAS DE INDICADORES */
+
+.evaluations-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.evaluations-stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.04);
+}
+
+.evaluations-stat-card span {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.evaluations-stat-card strong {
+  color: #0f172a;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+/* SECCIONES */
+
+.evaluations-section {
+  margin-bottom: 28px;
+  padding: 25px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.04);
+}
+
+.evaluations-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.evaluations-section-header h2 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.evaluations-section-header p {
+  margin: 7px 0 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* BOTONES */
+
+.evaluations-primary-button,
+.evaluations-secondary-button {
+  padding: 10px 17px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.evaluations-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.evaluations-danger-button {
+  padding: 10px 17px;
+  border: none;
+  border-radius: 6px;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.evaluations-danger-button:hover {
+  background: #fecaca;
+}
+.evaluations-primary-button {
+  background: #2563eb;
+  border: 1px solid #2563eb;
+  color: #ffffff;
+}
+
+.evaluations-primary-button:hover {
+  background: #1d4ed8;
+}
+
+.evaluations-secondary-button {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+}
+
+.evaluations-secondary-button:hover {
+  background: #f1f5f9;
+}
+
+/* FORMULARIO */
+
+.evaluations-form {
+  margin-bottom: 25px;
+  padding: 22px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.evaluations-form h3 {
+  margin: 0 0 20px;
+  color: #0f172a;
+  font-size: 17px;
+}
+
+.evaluations-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.evaluations-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.evaluations-form-grid input,
+.evaluations-form-grid select,
+.evaluations-search-row input,
+.evaluations-search-row select {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 12px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  color: #334155;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.evaluations-form-grid input:focus,
+.evaluations-form-grid select:focus,
+.evaluations-search-row input:focus,
+.evaluations-search-row select:focus,
+.evaluations-grade-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+}
+
+/* BÚSQUEDA Y FILTROS */
+
+.evaluations-search-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 220px auto;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.evaluations-search-row span {
+  color: #64748b;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* TABLA */
+
+.evaluations-table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.evaluations-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.evaluations-table thead {
+  background: #f8fafc;
+}
+
+.evaluations-table th {
+  padding: 14px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+.evaluations-table td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #475569;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.evaluations-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.evaluations-table td strong {
+  color: #1e293b;
+}
+
+.evaluations-empty {
+  padding: 30px !important;
+  color: #94a3b8 !important;
+  text-align: center;
+}
+
+/* REGISTRO DE NOTAS */
+
+.evaluations-grade-input {
+  width: 110px;
+  min-height: 36px;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  color: #334155;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.evaluations-grade-help {
+  margin: 15px 0 0;
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* DISEÑO RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .evaluations-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .evaluations-search-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .evaluations-search-row span {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .evaluations-page {
+    padding: 20px;
+  }
+
+  .evaluations-header {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .evaluations-header h1 {
+    font-size: 24px;
+  }
+
+  .evaluations-section {
+    padding: 18px;
+  }
+
+  .evaluations-section-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .evaluations-form-grid,
+  .evaluations-search-row {
+    grid-template-columns: 1fr;
+  }
+
+  .evaluations-search-row span {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .evaluations-stats {
+    grid-template-columns: 1fr;
+  }
+}

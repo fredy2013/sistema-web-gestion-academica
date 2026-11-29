@@ -1,8 +1,8 @@
 import './App.css';
-import MyGroups from './modules/my-groups/MyGroups';
+import Evaluations from './modules/evaluations/Evaluations';
 
 function App() {
-  return <MyGroups />;
+  return <Evaluations />;
 }
 
 export default App;
