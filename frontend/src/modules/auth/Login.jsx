@@ -1,14 +1,46 @@
 import { useState } from 'react';
 import FormField from '../../components/FormField';
 
-function Login() {
+function Login({ onLogin }) {
   const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState('');
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    setMessage('');
+    setLoading(true);
 
-    setMessage('La autenticación se habilitará al integrar el servicio de acceso del backend.');
+    const formulario = new FormData(event.currentTarget);
+
+    try {
+      const response = await fetch('http://localhost:3000/api/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          usuario: formulario.get('username'),
+          contrasena: formulario.get('password'),
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setMessage(data.mensaje || 'No fue posible iniciar sesión.');
+        return;
+      }
+
+      localStorage.setItem('token', data.token);
+      localStorage.setItem('usuario', JSON.stringify(data.usuario));
+
+      onLogin(data.usuario);
+    } catch {
+      setMessage('No se pudo conectar con el servidor.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -20,9 +52,7 @@ function Login() {
           </div>
 
           <p className="login-brand">SISTEMA DE GESTIÓN ACADÉMICA</p>
-
           <h1 id="login-title">Bienvenido</h1>
-
           <p>Ingresa tus credenciales para acceder al sistema.</p>
         </header>
 
@@ -61,18 +91,20 @@ function Login() {
             </div>
           </div>
 
-          <button type="submit" className="login-button">
-            Iniciar sesión
+          <button type="submit" className="login-button" disabled={loading}>
+            {loading ? 'Verificando...' : 'Iniciar sesión'}
           </button>
         </form>
 
         {message && (
-          <p className="login-message" role="status">
+          <p className="login-message" role="alert">
             {message}
           </p>
         )}
 
-        <footer className="login-footer">Sistema Web Configurable para la Gestión Académica</footer>
+        <footer className="login-footer">
+          Sistema Web Configurable para la Gestión Académica
+        </footer>
       </section>
     </main>
   );
