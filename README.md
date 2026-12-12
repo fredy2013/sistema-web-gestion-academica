@@ -1,256 +1,254 @@
 # Sistema Web Configurable para la Gestión Académica
 
-## 1. Descripción del proyecto
+Aplicación web modular para apoyar la administración de los procesos académicos de una institución educativa. El sistema organiza sus funcionalidades en módulos de frontend y servicios de backend expuestos mediante una API REST, con PostgreSQL como sistema de gestión de base de datos.
 
-Proyecto formativo desarrollado en el programa Tecnología en Análisis y Desarrollo de Software (ADSO) del SENA, orientado a la gestión académica de una institución educativa.
+## 1. Funcionalidades y módulos
 
-El sistema busca facilitar la administración de la información académica mediante una aplicación web organizada por módulos, con una arquitectura de software por capas.
+La interfaz está organizada en los siguientes módulos:
 
-## 2. Tecnologías utilizadas
+| Módulo | Descripción |
+|---|---|
+| Panel principal (`dashboard`) | Punto de entrada y accesos a las áreas del sistema. |
+| Usuarios y permisos (`users`) | Interfaz para administrar usuarios, roles y permisos. |
+| Personas y perfiles (`people`) | Gestión de perfiles de estudiantes y docentes. |
+| Períodos y asignaturas (`academic-offer`) | Administración de períodos académicos y asignaturas. |
+| Grupos académicos (`groups`) | Organización de grupos, asignaturas, períodos y docentes. |
+| Matrículas (`enrollments`) | Interfaz de gestión de matrículas. |
+| Evaluaciones (`evaluations`) | Interfaz para administrar evaluaciones y resultados. |
+| Mis grupos (`my-groups`) | Consulta de grupos asociados al perfil docente. |
+| Mi información académica (`my-academic-info`) | Consulta de información académica del estudiante. |
+| Configuración institucional (`institution`) | Administración de parámetros institucionales. |
+
+El módulo de autenticación (`auth`) gestiona el inicio de sesión y la recuperación de la sesión. La navegación entre los módulos se centraliza en `frontend/src/App.jsx` y los accesos se presentan desde el Dashboard.
+
+**Estado funcional:** las pantallas y la navegación de los módulos están implementadas. Algunas interfaces todavía utilizan datos locales o de demostración; por tanto, no todas las operaciones de registro, consulta, edición y eliminación están conectadas a la persistencia de PostgreSQL.
+
+## 2. Tecnologías
 
 ### Frontend
 
-- **JavaScript:** lenguaje de programación.
-- **React 19.3.1:** biblioteca para el desarrollo de interfaces de usuario.
-- **JSX:** sintaxis para estructurar los componentes.
-- **CSS:** estilos propios para la presentación de las interfaces.
-- **Vite 8.3.6:** herramienta de desarrollo y compilación.
+- JavaScript y JSX.
+- React 19.3.1.
+- React DOM 19.3.1.
+- Vite 8.3.6.
+- CSS.
 
-### Backend y base de datos
+### Backend y persistencia
 
-- **Node.js:** entorno de ejecución de JavaScript.
-- **Express.js:** framework para el desarrollo del backend y la API REST.
-- **PostgreSQL:** sistema gestor de bases de datos relacional.
+- Node.js.
+- Express 5.3.0.
+- PostgreSQL (entorno de desarrollo verificado con PostgreSQL 18.7).
+- `pg` 8.23.1 para la conexión con PostgreSQL.
+- `dotenv` 18.0.9 para cargar variables de entorno.
+- `bcryptjs` 3.0.3 y `jsonwebtoken` 9.0.3, utilizados por el componente de autenticación.
+- `cors` 2.8.6.
+- `nodemon` 3.1.11 como dependencia de desarrollo del backend.
 
 ### Herramientas de desarrollo
 
-- **Git:** sistema de control de versiones.
-- **GitHub:** plataforma de alojamiento del repositorio.
-- **Visual Studio Code:** entorno de desarrollo.
-- **ESLint:** análisis estático del código.
-- **Prettier:** herramienta de formateo del código.
+- Git y GitHub.
+- Visual Studio Code.
+- ESLint y Prettier en el frontend.
 
-## 3. Estructura del proyecto
+## 3. Arquitectura y organización
 
-El proyecto está organizado en los siguientes directorios principales:
+La solución separa la interfaz, los servicios HTTP y el acceso a datos.
+
+### Frontend
+
+El frontend está desarrollado con React. Sus módulos se encuentran en `frontend/src/modules/`; los componentes compartidos están en `frontend/src/components/`. Los archivos `App.jsx`, `App.css` e `index.css` coordinan la aplicación y sus estilos generales.
+
+### Backend
+
+El backend utiliza Express y organiza responsabilidades en las siguientes capas:
+
+- `routes/`: declara las rutas de la API.
+- `controllers/`: recibe solicitudes y prepara respuestas HTTP.
+- `services/`: concentra la lógica de aplicación.
+- `repositories/`: contiene operaciones de acceso a datos.
+- `models/`: representa entidades utilizadas por la aplicación.
+- `middlewares/`: incluye middleware, entre ellos el de autenticación.
+- `config/`: contiene la configuración de conexión con PostgreSQL.
+
+El punto de entrada de Express es `backend/src/app.js`; el servidor se inicia desde `backend/server.js` en el puerto 3000.
+
+### Base de datos
+
+La aplicación utiliza PostgreSQL y el esquema `public`. En la instancia de desarrollo revisada se identificaron 14 tablas: `personas`, `estudiantes`, `docentes`, `asignaturas`, `periodos_academicos`, `grupos_academicos`, `matriculas`, `evaluaciones`, `calificaciones`, `usuarios`, `roles`, `permisos`, `usuario_rol` y `rol_permiso`.
+
+El modelo utiliza claves primarias, claves foráneas, restricciones de integridad, índices y secuencias. La estructura observada en el entorno de desarrollo contiene 82 columnas y 16 restricciones de clave foránea.
+
+## 4. API REST
+
+El backend declara los siguientes prefijos de rutas:
+
+| Prefijo | Recurso |
+|---|---|
+| `/api/auth` | Autenticación y consulta de sesión. |
+| `/api/estudiantes` | Estudiantes. |
+| `/api/docentes` | Docentes. |
+| `/api/asignaturas` | Asignaturas. |
+| `/api/matriculas` | Matrículas. |
+| `/api/periodos-academicos` | Períodos académicos. |
+| `/api/grupos-academicos` | Grupos académicos. |
+| `/api/evaluaciones` | Evaluaciones. |
+| `/api/calificaciones` | Calificaciones. |
+
+Las rutas académicas declaran operaciones HTTP GET, POST, PUT y DELETE. Las rutas de autenticación incluyen operaciones POST y GET. La existencia de una ruta no implica que todas sus operaciones hayan sido verificadas funcionalmente ni que todas las pantallas del frontend tengan persistencia conectada.
+
+El middleware de manejo de errores está incorporado en `backend/src/app.js`. Express utiliza `cors` y el análisis de cuerpos JSON.
+
+## 5. Requisitos previos
+
+- Node.js y npm instalados.
+- PostgreSQL instalado y en ejecución.
+- Una base de datos PostgreSQL configurada para la aplicación.
+- Git para clonar el repositorio.
+
+El entorno de desarrollo utilizado para verificar el proyecto trabajó con Node.js 26.14.0 y PostgreSQL 18.7.
+
+## 6. Clonar el repositorio
+
+```bash
+git clone https://github.com/fredy2013/sistema-web-gestion-academica.git
+cd sistema-web-gestion-academica
+```
+
+## 7. Configurar la base de datos y las variables de entorno
+
+La conexión de PostgreSQL se configura en `backend/.env`. Crear ese archivo localmente y definir las variables siguientes con los datos de la instalación:
+
+```env
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=gestion_academica_db
+DB_USER=usuario_postgres
+DB_PASSWORD=contraseña_local
+JWT_SECRET=secreto_aleatorio_largo_y_privado
+```
+
+Los valores anteriores son ejemplos de configuración; deben sustituirse por los valores propios del entorno. `JWT_SECRET` debe ser un secreto aleatorio y privado. No reutilizar los valores de ejemplo.
+
+No publicar `backend/.env`, contraseñas, tokens ni otros secretos en Git. El archivo `.gitignore` del proyecto excluye los archivos `.env*`.
+
+### Nota sobre el esquema SQL disponible
+
+El archivo `database/esquema_academico.sql` contiene instrucciones de creación y adaptación del modelo académico. Entre ellas hay sentencias `ALTER TABLE` que requieren que existan previamente las tablas `estudiantes`, `docentes`, `asignaturas` y `matriculas`. Por ello, este archivo no constituye por sí solo un instalador completo desde una base de datos vacía. Antes de ejecutarlo en otra instalación, se debe disponer de la estructura inicial requerida y revisar el orden de aplicación de los scripts.
+
+## 8. Instalar y ejecutar el backend
+
+Abrir una terminal en la carpeta del proyecto y ejecutar:
+
+```bash
+cd backend
+npm install
+npm run dev
+```
+
+El servidor de desarrollo utiliza Nodemon y escucha en el puerto 3000:
+
+```text
+http://localhost:3000
+```
+
+Para iniciar el backend sin Nodemon:
+
+```bash
+npm start
+```
+
+Mantener la terminal del backend abierta mientras se utiliza la aplicación.
+
+## 9. Instalar y ejecutar el frontend
+
+Abrir una segunda terminal en la carpeta principal del proyecto y ejecutar:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Vite inicia la aplicación de desarrollo en:
+
+```text
+http://localhost:5173
+```
+
+Mantener abierta la terminal del frontend mientras se utiliza la aplicación.
+
+## 10. Compilar y comprobar el frontend
+
+Desde la carpeta `frontend`:
+
+```bash
+npm run build
+```
+
+El proyecto también dispone de los siguientes comandos:
+
+```bash
+npm run lint
+npm run preview
+npm run format:check
+```
+
+`npm run build` genera la compilación de producción. `npm run lint` ejecuta ESLint; `npm run preview` permite previsualizar la compilación y `npm run format:check` comprueba el formato con Prettier.
+
+## 11. Estado de integración y verificaciones realizadas
+
+En el entorno local se comprobaron los siguientes aspectos:
+
+- Inicio de sesión con el perfil administrador y recuperación de la sesión al actualizar la aplicación.
+- Navegación desde el Dashboard hacia los diez módulos visibles y retorno al panel principal.
+- Respuesta HTTP 200 del frontend en `http://localhost:5173/`.
+- Respuesta HTTP 200 de la ruta `http://localhost:3000/api/estudiantes` durante la comprobación local.
+- Compilación del frontend mediante `npm run build`.
+- Existencia de las 14 tablas y consulta de columnas y relaciones en PostgreSQL.
+- Publicación del código fuente en GitHub, rama `main`, commit `e003439`.
+
+Estas verificaciones corresponden a las pruebas efectivamente realizadas en el entorno de desarrollo. No representan una validación completa de todas las operaciones CRUD ni de todos los flujos entre módulos. Varias interfaces continúan usando datos locales de demostración y la conexión integral de todas sus operaciones a PostgreSQL permanece como trabajo de desarrollo.
+
+## 12. Repositorio
+
+Repositorio de código fuente:
+
+https://github.com/fredy2013/sistema-web-gestion-academica
+
+La rama principal de trabajo es `main`.
+
+## 13. Estructura general del proyecto
 
 ```text
 SistemaWebGestionAcademica/
-│
 ├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── middlewares/
+│   │   ├── models/
+│   │   ├── repositories/
+│   │   ├── routes/
+│   │   └── services/
+│   ├── server.js
+│   ├── package.json
+│   └── .env                 # configuración local; no publicar
 ├── database/
-├── docs/
+│   └── esquema_academico.sql
 ├── frontend/
 │   ├── src/
-│   │   ├── assets/
 │   │   ├── components/
-│   │   │   └── FormField.jsx
 │   │   ├── modules/
-│   │   │   ├── academic-offer/
-│   │   │   ├── auth/
-│   │   │   ├── dashboard/
-│   │   │   ├── enrollments/
-│   │   │   ├── evaluations/
-│   │   │   ├── groups/
-│   │   │   ├── institution/
-│   │   │   ├── my-academic-info/
-│   │   │   ├── my-groups/
-│   │   │   ├── people/
-│   │   │   └── users/
 │   │   ├── App.jsx
 │   │   ├── App.css
 │   │   ├── index.css
 │   │   └── main.jsx
 │   ├── index.html
 │   └── package.json
-├── tests/
 ├── .gitignore
 └── README.md
 ```
 
-## 4. Desarrollo del frontend
+---
 
-El frontend está desarrollado con React y JavaScript, mediante una estructura modular que organiza las funcionalidades de la aplicación en componentes independientes.
-
-Los módulos implementados son:
-
-| Módulo           | Funcionalidad                            |
-| ---------------- | ---------------------------------------- |
-| academic-offer   | Gestión de la oferta académica.          |
-| auth             | Autenticación y acceso al sistema.       |
-| dashboard        | Panel principal de información.          |
-| enrollments      | Gestión de matrículas.                   |
-| evaluations      | Gestión de evaluaciones y notas.         |
-| groups           | Administración de grupos académicos.     |
-| institution      | Gestión de información institucional.    |
-| my-academic-info | Consulta de información académica.       |
-| my-groups        | Consulta de grupos asociados al usuario. |
-| people           | Gestión de personas.                     |
-| users            | Administración de usuarios.              |
-
-Los módulos cuentan con interfaces funcionales de demostración que incorporan formularios, botones, listas desplegables y operaciones de interacción.
-
-### 4.1. Componentes reutilizables
-
-El frontend incluye el componente `FormField.jsx`, diseñado para reutilizar y estandarizar campos de formularios mediante propiedades configurables como identificador, etiqueta, nombre, tipo de entrada y validación de obligatoriedad.
-
-### 4.2. Organización de los componentes
-
-Cada módulo cuenta con su componente principal desarrollado en JSX y, cuando corresponde, su archivo CSS independiente para organizar los estilos de la interfaz.
-
-Los archivos principales del frontend son:
-
-- `main.jsx`: punto de entrada de la aplicación React.
-- `App.jsx`: componente principal de la aplicación.
-- `App.css`: estilos del componente principal.
-- `index.css`: estilos globales.
-- `components/`: componentes reutilizables.
-- `modules/`: módulos funcionales del sistema.
-
-## 5. Configuración y ejecución del frontend
-
-### 5.1. Requisitos previos
-
-- Node.js.
-- npm.
-- Git.
-- Visual Studio Code (recomendado).
-
-### 5.2. Clonar el repositorio
-
-```bash
-git clone https://github.com/fredy2013/sistema-web-gestion-academica.git
-```
-
-### 5.3. Ingresar al proyecto
-
-```bash
-cd sistema-web-gestion-academica
-```
-
-### 5.4. Ingresar al frontend
-
-```bash
-cd frontend
-```
-
-### 5.5. Instalar las dependencias
-
-```bash
-npm install
-```
-
-### 5.6. Ejecutar el frontend
-
-```bash
-npm run dev
-```
-
-Vite inicia el servidor de desarrollo y proporciona la dirección local para visualizar la aplicación.
-
-### 5.7. Compilar el frontend
-
-```bash
-npm run build
-```
-
-Este comando genera la versión compilada del frontend para su posterior despliegue.
-
-## 6. Backend y arquitectura implementada
-
-El backend está desarrollado mediante una arquitectura por capas, que permite separar responsabilidades y organizar el código.
-
-Las capas contempladas son:
-
-- **Routes:** define las rutas de acceso a los servicios de la API.
-- **Controllers:** recibe las solicitudes HTTP y gestiona las respuestas.
-- **Services:** contiene la lógica de negocio.
-- **Repositories:** administra el acceso y las operaciones sobre la base de datos.
-- **Models:** representa la estructura de los objetos utilizados por el sistema.
-- **Config:** contiene la configuración de conexión con PostgreSQL.
-
-## 7. Módulo de gestión de estudiantes
-
-El proyecto contempla el módulo de gestión de estudiantes, implementado en el backend mediante operaciones CRUD.
-
-### Funcionalidades documentadas
-
-- **POST:** registro de estudiantes.
-- **GET:** consulta de estudiantes.
-- **PUT:** actualización de información.
-- **DELETE:** eliminación de registros.
-
-El módulo incorpora validaciones de datos y comunicación con la base de datos PostgreSQL.
-
-## 8. Base de datos
-
-El proyecto utiliza PostgreSQL como sistema gestor de bases de datos relacional.
-
-El directorio `database/` contiene el archivo `esquema_academico.sql`, relacionado con la estructura del modelo académico.
-
-El esquema contempla las siguientes entidades:
-
-1. Personas.
-2. Estudiantes.
-3. Docentes.
-4. Asignaturas.
-5. Períodos académicos.
-6. Grupos académicos.
-7. Matrículas.
-8. Evaluaciones.
-9. Calificaciones.
-
-La conexión del backend con PostgreSQL se configura mediante variables de entorno almacenadas en `backend/.env`.
-
-Las variables requeridas son:
-
-```env
-DB_HOST=localhost
-DB_PORT=5432
-DB_NAME=nombre_base_datos
-DB_USER=usuario
-DB_PASSWORD=contraseña
-```
-
-Los valores deben sustituirse por los correspondientes a la instalación local. Por seguridad, el archivo `.env` no debe publicarse en el repositorio.
-
-## 9. Integración entre frontend y backend
-
-Los módulos del frontend se encuentran desarrollados como interfaces funcionales de demostración, con datos ficticios y operaciones de interacción que permiten verificar sus funcionalidades.
-
-La integración entre el frontend, los servicios de la API REST y la base de datos PostgreSQL se encuentra pendiente de implementación.
-
-Esta integración permitirá intercambiar información mediante solicitudes HTTP y realizar operaciones de consulta, registro, actualización y eliminación con persistencia de datos.
-
-## 10. Control de versiones
-
-El proyecto utiliza Git y GitHub para administrar el código fuente y registrar los cambios realizados durante el desarrollo.
-
-El repositorio permite:
-
-- Mantener el historial de commits.
-- Publicar y sincronizar los cambios.
-- Organizar el código fuente.
-- Consultar las versiones del proyecto.
-- Facilitar el seguimiento del desarrollo.
-
-**Repositorio GitHub:**
-
-https://github.com/fredy2013/sistema-web-gestion-academica
-
-## 11. Estado actual del proyecto
-
-El proyecto cuenta con una estructura de backend y base de datos, y con once módulos frontend desarrollados mediante React y JavaScript.
-
-Las interfaces frontend incorporan formularios, botones, listas desplegables y funcionalidades de demostración con datos ficticios.
-
-El backend contempla servicios para la gestión de estudiantes y conexión con PostgreSQL.
-
-La integración completa entre los módulos frontend, los servicios del backend y la persistencia de datos se encuentra pendiente de implementación.
-
-## 12. Autor
-
-**Fredy De Jesus Morales Morales**
-
-Aprendiz - SENA  
-Tecnología en Análisis y Desarrollo de Software (ADSO)
+**Nota de mantenimiento:** mantener este documento actualizado cuando cambien las dependencias, rutas de la API, variables de entorno, estructura de la base de datos o instrucciones de ejecución.
