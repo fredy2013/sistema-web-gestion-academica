@@ -252,3 +252,36 @@ SistemaWebGestionAcademica/
 ---
 
 **Nota de mantenimiento:** mantener este documento actualizado cuando cambien las dependencias, rutas de la API, variables de entorno, estructura de la base de datos o instrucciones de ejecución.
+
+## Prototipo de Machine Learning – Recomendaciones académicas
+
+El proyecto incorpora un prototipo de Machine Learning orientado al análisis del desempeño académico y la generación de recomendaciones de apoyo para los estudiantes.
+
+### Tecnología utilizada
+
+- **TensorFlow.js:** biblioteca de JavaScript utilizada para construir, entrenar y ejecutar el modelo de Machine Learning.
+- **JavaScript y React:** tecnologías utilizadas para implementar la funcionalidad y su interfaz dentro del frontend.
+
+### Funcionamiento
+
+El prototipo utiliza una red neuronal que procesa tres indicadores académicos:
+
+- Promedio académico (escala de 0 a 5).
+- Porcentaje de evaluaciones aprobadas (0 a 100 %).
+- Variación de las calificaciones (-4 a +4).
+
+A partir de estos indicadores, el modelo genera una de las siguientes clasificaciones:
+
+1. Desempeño satisfactorio.
+2. Requiere refuerzo académico.
+3. Requiere acompañamiento prioritario.
+
+Cada clasificación presenta una recomendación orientativa para apoyar el seguimiento del desempeño estudiantil.
+
+### Alcance del prototipo
+
+El modelo fue entrenado con 30 registros académicos sintéticos y probado mediante tres casos de demostración. Actualmente funciona de manera independiente, utilizando datos ficticios, sin consultar ni modificar los registros de PostgreSQL.
+
+Los resultados permiten demostrar el funcionamiento básico de la tecnología. Para una implementación institucional se requiere integrar información académica real, ampliar los datos de entrenamiento y validar el rendimiento del modelo.
+
+**Ubicación del módulo:** `frontend/src/modules/academic-prediction/`
